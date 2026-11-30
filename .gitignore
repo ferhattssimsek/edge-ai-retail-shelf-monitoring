@@ -43,3 +43,12 @@ Thumbs.db
 
 # Proje raporları (kişisel bilgi içeriyor; yalnızca yerelde)
 docs/*.pdf
+
+# Uç cihaz çalışma dosyaları
+*.log
+edge/*.jpg
+edge/best_hailo_model/
+edge/pi_test/
+edge/test/
+edge/test_veri/
+edge/benzetim_sonuc*/

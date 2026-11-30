@@ -1,0 +1,13 @@
+{
+  "YOLOv8n": {
+    "C": {
+      "iou_esik": 0.7,
+      "eksik_benzerlik": 0.9,
+      "doku_esik": 0.05,
+      "doku_tespitsiz": 0.6,
+      "yanlis_benzerlik": 0.4,
+      "degismis_tespit_ister": true
+    },
+    "_not": "30 Kas 2026, esik_tara.py v2: Pi'de 30 SKU-110K goruntusuyle benzetim, 15 ayar / 15 test. Test: eksik F1 0.926/0.946/0.951, degismis F1 0.901/0.840/0.834 (%5/%15/%30 silme). Yapay silme; gercek rafta dogrulanmali."
+  }
+}

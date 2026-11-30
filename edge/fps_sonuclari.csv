@@ -1,0 +1,2 @@
+model,ort_ms,p95_ms,fps,on_isleme_ms,cikarim_ms,son_isleme_ms,ort_tespit
+best_hailo_model,24.95,25.07,40.1,6.06,17.98,0.4,0.0

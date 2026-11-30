@@ -1,0 +1,28 @@
+{
+  "YOLOv8n": {
+    "B": {
+      "eksik_benzerlik": 0.8,
+      "yanlis_benzerlik": 0.4,
+      "doku_esik": null
+    },
+    "C": {
+      "eksik_benzerlik": 0.85,
+      "yanlis_benzerlik": 0.55,
+      "doku_esik": 0.6
+    },
+    "kapsama": 0.8715
+  },
+  "YOLO26s": {
+    "B": {
+      "eksik_benzerlik": 0.85,
+      "yanlis_benzerlik": 0.45,
+      "doku_esik": null
+    },
+    "C": {
+      "eksik_benzerlik": 0.85,
+      "yanlis_benzerlik": 0.55,
+      "doku_esik": 0.7
+    },
+    "kapsama": 0.8991
+  }
+}

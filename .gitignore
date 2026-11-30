@@ -52,3 +52,5 @@ edge/pi_test/
 edge/test/
 edge/test_veri/
 edge/benzetim_sonuc*/
+edge/ocr_pi/ocr_veri/
+edge/ocr_pi/ocr_pi_sonuc*/

@@ -1,10 +1,8 @@
 # web/ — Web paneli (planlanan)
 
-Henüz kod yok.
+Panel **Blazor** (Interactive Server) ile, back-end ile aynı ASP.NET Core uygulamasında geliştirilecek; anlık bildirimler SignalR ile. Arayüz tasarımı tamamlandı (masaüstü + mobil).
 
-**Planlanan (React):**
-- Canlı raf durumu ve bölge bazında doluluk oranları
-- Eksik ürünler, okunan fiyatlar ve uyarı listesi
-- Ajan önerileri ekranı
-- Uyarıyı "dolduruldu" olarak işaretleme
-- Raf katı / bölge (ROI) tanımlama ekranı
+- Genel bakış, raf detayı (kutu koordinatlarından çizilen raf şeması; panelde fotoğraf ya da kamera görüntüsü yok)
+- Uyarılar, fiyat kontrolü, ajan önerileri ve sipariş taslakları (müdür onayı), görev listesi
+- Referans onayı ve slot–ürün eşleme, cihaz durumu
+- Tek kullanıcı: mağaza müdürü

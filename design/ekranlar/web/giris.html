@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Giriş — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <main class="min-h-[1024px] bg-surface flex flex-col items-center justify-center p-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ortada Beyaz Giriş Kartı (380 px) -->
+    <article data-component-id="card-auth" data-component-type="card" data-component-variant="outlined" class="w-full max-w-[380px] bg-card text-on-card border border-outline rounded p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+          </span>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            RafGöz · Akıllı Raf Takibi
+          </h1>
+        </div>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Mağaza müdürü girişi
+        </p>
+      </header>
+
+      <form class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="kullanici-adi" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            Kullanıcı adı
+          </label>
+          <input id="kullanici-adi" name="kullanici-adi" type="text" value="mudur" autocomplete="username" class="w-full rounded border border-outline bg-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label for="sifre" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">
+            Şifre
+          </label>
+          <input id="sifre" name="sifre" type="password" autocomplete="current-password" aria-invalid="true" class="w-full rounded border border-wrong bg-card px-3 py-2 font-body text-body-md text-on-surface focus:border-wrong focus:ring-1 focus:ring-wrong">
+        </div>
+
+        <!-- Hata örneği -->
+        <div role="alert" class="flex items-center gap-gutter-sm px-3 py-2 rounded bg-wrong-badge text-on-wrong-badge">
+          <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Kullanıcı adı ya da şifre hatalı.</span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Giriş yap</span>
+        </button>
+
+        <p class="font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
+          Sistemi yalnızca mağaza müdürü kullanır.
+        </p>
+      </form>
+    </article>
+
+  </main>
+
+
+
+</body></html>

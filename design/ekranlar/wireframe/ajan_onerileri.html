@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Wireframe — Ajan Önerileri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-shadow: none !important; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #FFFFFF;
+      color: #41474D;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#41474D] antialiased m-0 p-0">
+
+  <div class="w-[1440px] min-h-[1024px] mx-auto bg-white text-[#41474D] flex border border-[#C1C7CE]">
+
+    <!-- Sol Kenar Çubuğu (240 px) -->
+    <aside class="w-[240px] shrink-0 border-r border-[#C1C7CE] bg-[#FAFAFB] flex flex-col justify-between p-4">
+      <div class="flex flex-col gap-5">
+        <!-- Logo Kutusu -->
+        <div class="border border-[#9CA3AF] bg-white px-3 py-2.5">
+          <span class="text-[18px] font-bold tracking-tight text-[#2B3035]">RafGöz</span>
+        </div>
+
+        <!-- Menü Öğeleri -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-1.5 text-[14px]">
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Genel Bakış
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Raf
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 flex items-center justify-between text-[#41474D]">
+            <span>Uyarılar</span>
+            <span class="font-mono text-[12px] border border-[#C1C7CE] px-1.5 py-0.5 bg-[#F3F4F6]">4</span>
+          </div>
+          <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-3 py-2 flex items-center justify-between font-semibold text-[#1F2937]">
+            <span>Ajan Önerileri</span>
+            <span class="font-mono text-[12px] border border-[#41474D] px-1.5 py-0.5 bg-white">3</span>
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 flex items-center justify-between text-[#41474D]">
+            <span>Görevler</span>
+            <span class="font-mono text-[12px] border border-[#C1C7CE] px-1.5 py-0.5 bg-[#F3F4F6]">2</span>
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Fiyat Kontrolü
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Raporlar
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Cihaz ve Ayarlar
+          </div>
+        </nav>
+      </div>
+
+      <!-- Alt Kullanıcı / Çıkış -->
+      <div class="border-t border-[#C1C7CE] pt-4">
+        <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[13px] text-[#41474D] text-center">
+          Mağaza Müdürü · Çıkış
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Bar -->
+      <header class="h-[64px] shrink-0 border-b border-[#C1C7CE] bg-white px-6 flex items-center justify-between gap-4">
+        <h1 class="text-[20px] font-bold text-[#2B3035]">Ajan Önerileri</h1>
+
+        <div class="flex items-center gap-3">
+          <div class="border border-[#C1C7CE] bg-[#F9FAFB] px-3 py-1.5 font-mono text-[13px] text-[#41474D]">
+            Son analiz: 14:32:20 · Pilot Raf A1
+          </div>
+        </div>
+      </header>
+
+      <!-- İçerik -->
+      <main class="flex-1 p-6 flex flex-col gap-5 bg-white">
+
+        <!-- Üst Bilgi Bandı -->
+        <div class="border border-[#9CA3AF] bg-[#F3F4F6] px-4 py-3 text-[14px] font-medium text-[#2B3035]">
+          LLM Destekli Karar Destek · Tüm öneriler mağaza müdürü onayına tabidir (ERP'ye yazılmaz)
+        </div>
+
+        <!-- Sekmeler -->
+        <div class="flex items-center gap-2 border-b border-[#C1C7CE] pb-3 text-[14px]">
+          <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-4 py-2 font-semibold text-[#1F2937]">
+            Onay Bekleyenler (3)
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-4 py-2 text-[#41474D]">
+            Kabul Edilenler (4)
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-4 py-2 text-[#41474D]">
+            Reddedilenler (1)
+          </div>
+        </div>
+
+        <!-- 3 Dikey Öneri Kartı Yer Tutucusu -->
+        <section class="flex flex-col gap-4" aria-label="Onay bekleyen öneriler">
+
+          <!-- Kart 1: Görev Önerisi — Burgu 500g -->
+          <article class="border border-[#C1C7CE] bg-white p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4 border-b border-[#E5E7EB] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="border border-[#41474D] bg-[#F3F4F6] px-2 py-0.5 font-mono text-[12px] font-semibold">Görev Önerisi</span>
+                <h2 class="text-[16px] font-bold text-[#2B3035]">Burgu 500g — Rafa taşı (4 adet)</h2>
+              </div>
+              <span class="border border-[#9CA3AF] bg-[#FAFAFB] px-2.5 py-1 font-mono text-[12px] font-semibold text-[#2B3035]">Öncelik 1</span>
+            </div>
+
+            <!-- Gerekçe Metni Alanı -->
+            <div class="border border-dashed border-[#C1C7CE] bg-[#FAFAFB] p-3 flex flex-col gap-2">
+              <span class="text-[12px] font-mono text-[#6B7280]">Gerekçe metni alanı (LLM açıklaması)</span>
+              <div class="h-2.5 w-[92%] bg-[#E5E7EB]"></div>
+              <div class="h-2.5 w-[74%] bg-[#E5E7EB]"></div>
+            </div>
+
+            <!-- Düğmeler -->
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-5 py-2 text-[14px] font-semibold text-[#1F2937]">
+                Onayla
+              </div>
+              <div class="border border-[#9CA3AF] bg-white px-5 py-2 text-[14px] font-medium text-[#41474D]">
+                Reddet
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 2: Sipariş Taslağı — Burgu 500g -->
+          <article class="border border-[#C1C7CE] bg-white p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4 border-b border-[#E5E7EB] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="border border-[#41474D] bg-[#F3F4F6] px-2 py-0.5 font-mono text-[12px] font-semibold">Sipariş Taslağı</span>
+                <h2 class="text-[16px] font-bold text-[#2B3035]">Burgu 500g — 20 adet</h2>
+              </div>
+              <span class="border border-[#C1C7CE] bg-[#FAFAFB] px-2.5 py-1 font-mono text-[12px] text-[#6B7280]">Kural Motoru + LLM</span>
+            </div>
+
+            <!-- Ek B Formül Özeti Kutusu -->
+            <div class="border border-[#9CA3AF] bg-[#F3F4F6] p-3 flex flex-col gap-1">
+              <span class="text-[12px] font-semibold text-[#2B3035]">Ek B Formül Özeti Kutusu</span>
+              <span class="font-mono text-[13px] text-[#2B3035]">F=8, f=6, d=6, D=4, O=0, G=12 → I=12, Q=20</span>
+            </div>
+
+            <!-- Gerekçe Metni Alanı -->
+            <div class="border border-dashed border-[#C1C7CE] bg-[#FAFAFB] p-3 flex flex-col gap-2">
+              <span class="text-[12px] font-mono text-[#6B7280]">Gerekçe metni alanı (LLM açıklaması)</span>
+              <div class="h-2.5 w-[95%] bg-[#E5E7EB]"></div>
+              <div class="h-2.5 w-[68%] bg-[#E5E7EB]"></div>
+            </div>
+
+            <!-- Düğmeler -->
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-5 py-2 text-[14px] font-semibold text-[#1F2937]">
+                Onayla
+              </div>
+              <div class="border border-[#9CA3AF] bg-white px-5 py-2 text-[14px] font-medium text-[#41474D]">
+                Reddet
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 3: Görev Önerisi — Penne 500g -->
+          <article class="border border-[#C1C7CE] bg-white p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-4 border-b border-[#E5E7EB] pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="border border-[#41474D] bg-[#F3F4F6] px-2 py-0.5 font-mono text-[12px] font-semibold">Görev Önerisi</span>
+                <h2 class="text-[16px] font-bold text-[#2B3035]">Penne 500g — Ürünü yerine taşı</h2>
+              </div>
+              <span class="border border-[#C1C7CE] bg-[#FAFAFB] px-2.5 py-1 font-mono text-[12px] text-[#6B7280]">Kat 2 · Yer 12</span>
+            </div>
+
+            <!-- Gerekçe Metni Alanı -->
+            <div class="border border-dashed border-[#C1C7CE] bg-[#FAFAFB] p-3 flex flex-col gap-2">
+              <span class="text-[12px] font-mono text-[#6B7280]">Gerekçe metni alanı (LLM açıklaması)</span>
+              <div class="h-2.5 w-[88%] bg-[#E5E7EB]"></div>
+              <div class="h-2.5 w-[60%] bg-[#E5E7EB]"></div>
+            </div>
+
+            <!-- Düğmeler -->
+            <div class="flex items-center justify-end gap-3 pt-1">
+              <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-5 py-2 text-[14px] font-semibold text-[#1F2937]">
+                Onayla
+              </div>
+              <div class="border border-[#9CA3AF] bg-white px-5 py-2 text-[14px] font-medium text-[#41474D]">
+                Reddet
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+</body>
+</html>

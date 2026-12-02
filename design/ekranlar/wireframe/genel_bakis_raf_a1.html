@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1440, initial-scale=1.0">
+  <title>Wireframe — Genel Bakış / Raf A1</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-shadow: none !important; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #FFFFFF;
+      color: #41474D;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#41474D] antialiased m-0 p-0">
+
+  <div class="w-[1440px] min-h-[1024px] mx-auto bg-white text-[#41474D] flex border border-[#C1C7CE]">
+
+    <!-- Sol Kenar Çubuğu (240 px) -->
+    <aside class="w-[240px] shrink-0 border-r border-[#C1C7CE] bg-[#FAFAFB] flex flex-col justify-between p-4">
+      <div class="flex flex-col gap-5">
+        <!-- Logo Kutusu -->
+        <div class="border border-[#9CA3AF] bg-white px-3 py-2.5">
+          <span class="text-[18px] font-bold tracking-tight text-[#2B3035]">RafGöz</span>
+        </div>
+
+        <!-- Menü Öğeleri -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-1.5 text-[14px]">
+          <div class="border-2 border-[#41474D] bg-[#E5E7EB] px-3 py-2 font-semibold text-[#1F2937]">
+            Genel Bakış
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Raf
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 flex items-center justify-between text-[#41474D]">
+            <span>Uyarılar</span>
+            <span class="font-mono text-[12px] border border-[#C1C7CE] px-1.5 py-0.5 bg-[#F3F4F6]">4</span>
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 flex items-center justify-between text-[#41474D]">
+            <span>Ajan Önerileri</span>
+            <span class="font-mono text-[12px] border border-[#C1C7CE] px-1.5 py-0.5 bg-[#F3F4F6]">3</span>
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 flex items-center justify-between text-[#41474D]">
+            <span>Görevler</span>
+            <span class="font-mono text-[12px] border border-[#C1C7CE] px-1.5 py-0.5 bg-[#F3F4F6]">2</span>
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Fiyat Kontrolü
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Raporlar
+          </div>
+          <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[#41474D]">
+            Cihaz ve Ayarlar
+          </div>
+        </nav>
+      </div>
+
+      <!-- Alt Kullanıcı / Çıkış -->
+      <div class="border-t border-[#C1C7CE] pt-4">
+        <div class="border border-[#C1C7CE] bg-white px-3 py-2 text-[13px] text-[#41474D] text-center">
+          Mağaza Müdürü · Çıkış
+        </div>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Bar -->
+      <header class="h-[64px] shrink-0 border-b border-[#C1C7CE] bg-white px-6 flex items-center justify-between gap-4">
+        <h1 class="text-[20px] font-bold text-[#2B3035]">Genel Bakış — Pilot Raf A1</h1>
+
+        <div class="flex items-center gap-3">
+          <div class="border border-[#C1C7CE] bg-[#F9FAFB] px-3 py-1.5 font-mono text-[13px] text-[#41474D]">
+            Son analiz: 14:32:20 · 20 sn
+          </div>
+          <div class="border border-[#41474D] bg-[#F3F4F6] px-3 py-1.5 text-[13px] font-semibold text-[#2B3035]">
+            Cihaz: Pi-A1 · Bağlı
+          </div>
+        </div>
+      </header>
+
+      <!-- İçerik -->
+      <main class="flex-1 p-6 flex flex-col gap-6 bg-white">
+
+        <!-- Üst KPI Satırı (4 Kutu) -->
+        <section class="grid grid-cols-4 gap-4" aria-label="Özet göstergeler">
+          <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-4 flex flex-col gap-2">
+            <span class="text-[13px] text-[#6B7280]">Raf Doluluğu</span>
+            <span class="text-[24px] font-bold font-mono text-[#2B3035]">%92 · 59/64</span>
+          </div>
+
+          <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-4 flex flex-col gap-2">
+            <span class="text-[13px] text-[#6B7280]">Açık Uyarılar</span>
+            <span class="text-[24px] font-bold font-mono text-[#2B3035]">4</span>
+          </div>
+
+          <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-4 flex flex-col gap-2">
+            <span class="text-[13px] text-[#6B7280]">Onay Bekleyen Ajan Önerisi</span>
+            <span class="text-[24px] font-bold font-mono text-[#2B3035]">3</span>
+          </div>
+
+          <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-4 flex flex-col gap-2">
+            <span class="text-[13px] text-[#6B7280]">Açık Görevler</span>
+            <span class="text-[24px] font-bold font-mono text-[#2B3035]">2</span>
+          </div>
+        </section>
+
+        <!-- Ana Alan (İki Sütun) -->
+        <section class="flex-1 grid grid-cols-12 gap-6 items-stretch">
+
+          <!-- Sol Sütun (7/12): 4 Kat × 16 Sütun 64 Kutulu Raf Şeması Yer Tutucusu -->
+          <div class="col-span-7 border border-[#C1C7CE] bg-white p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-3">
+              <h2 class="text-[16px] font-bold text-[#2B3035]">Raf Şeması Yer Tutucusu (4 Kat × 16 Yer = 64 Kutu)</h2>
+              <span class="font-mono text-[12px] border border-[#C1C7CE] px-2 py-1 text-[#6B7280]">Raf A1 · Makarna</span>
+            </div>
+
+            <!-- 4 × 16 Izgara -->
+            <div class="flex-1 flex flex-col justify-between gap-3 py-2">
+
+              <!-- Kat 1 -->
+              <div class="flex items-center gap-2">
+                <span class="w-12 shrink-0 font-mono text-[12px] text-[#41474D]">Kat 1</span>
+                <div class="flex-1 grid grid-cols-16 gap-1 h-[84px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+                  <div class="border-2 border-dashed border-[#41474D] bg-[#E5E7EB] flex items-center justify-center font-mono text-[12px] font-bold">B</div>
+                  <div class="border-2 border-dashed border-[#41474D] bg-[#E5E7EB] flex items-center justify-center font-mono text-[12px] font-bold">B</div>
+                  <div class="border-2 border-dashed border-[#41474D] bg-[#E5E7EB] flex items-center justify-center font-mono text-[12px] font-bold">B</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                </div>
+              </div>
+
+              <!-- Kat 2 -->
+              <div class="flex items-center gap-2">
+                <span class="w-12 shrink-0 font-mono text-[12px] text-[#41474D]">Kat 2</span>
+                <div class="flex-1 grid gap-1 h-[84px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border-2 border-dashed border-[#41474D] bg-[#E5E7EB] flex items-center justify-center font-mono text-[12px] font-bold">B</div>
+                  <div class="border-2 border-dashed border-[#41474D] bg-[#E5E7EB] flex items-center justify-center font-mono text-[12px] font-bold">B</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border-2 border-[#41474D] bg-[#D1D5DB] flex items-center justify-center font-mono text-[12px] font-bold">Y</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                </div>
+              </div>
+
+              <!-- Kat 3 -->
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="w-12 shrink-0 font-mono text-[12px] text-[#41474D]">Kat 3</span>
+                  <div class="flex-1 grid gap-1 h-[72px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                    <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  </div>
+                </div>
+                <!-- Kat 3 Yer 1-8 İnce Etiket Şeridi Yer Tutucusu -->
+                <div class="flex items-center gap-2">
+                  <span class="w-12 shrink-0"></span>
+                  <div class="flex-1 grid grid-cols-2 gap-1">
+                    <div class="border-2 border-[#41474D] bg-[#F3F4F6] px-2 py-0.5 flex items-center justify-between font-mono text-[11px] font-semibold text-[#2B3035]">
+                      <span>Fiyonk · Fiyat uyuşmazlığı</span>
+                      <span>₺</span>
+                    </div>
+                    <div></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kat 4 -->
+              <div class="flex items-center gap-2">
+                <span class="w-12 shrink-0 font-mono text-[12px] text-[#41474D]">Kat 4</span>
+                <div class="flex-1 grid gap-1 h-[84px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                  <div class="border border-[#C1C7CE] bg-white flex items-center justify-center font-mono text-[12px]">D</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Basit Lejant -->
+            <div class="border-t border-[#E5E7EB] pt-3 flex items-center justify-between text-[13px] text-[#41474D]">
+              <div class="flex items-center gap-5">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 border border-[#C1C7CE] bg-white font-mono text-[11px]">D</span>
+                  <span>Dolu</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 border-2 border-dashed border-[#41474D] bg-[#E5E7EB] font-mono text-[11px] font-bold">B</span>
+                  <span>Boş</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 border-2 border-[#41474D] bg-[#D1D5DB] font-mono text-[11px] font-bold">Y</span>
+                  <span>Yanlış Ürün</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="inline-flex items-center justify-center w-5 h-5 border-2 border-[#41474D] bg-[#F3F4F6] font-mono text-[11px] font-bold">₺</span>
+                  <span>Fiyat Uyuşmazlığı</span>
+                </span>
+              </div>
+              <span class="font-mono text-[12px] text-[#6B7280]">Toplam: 64 yer</span>
+            </div>
+          </div>
+
+          <!-- Sağ Sütun (5/12): Son Açık Uyarılar + Gün İçi Doluluk Grafiği -->
+          <div class="col-span-5 flex flex-col gap-6">
+
+            <!-- Son Açık Uyarılar Listesi -->
+            <div class="border border-[#C1C7CE] bg-white p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
+                <h2 class="text-[16px] font-bold text-[#2B3035]">Son Açık Uyarılar</h2>
+                <span class="font-mono text-[12px] border border-[#C1C7CE] px-2 py-0.5 text-[#6B7280]">4 kayıt</span>
+              </div>
+
+              <div class="flex flex-col gap-2.5 text-[13px]">
+                <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-semibold text-[#2B3035]">Spagetti 500g</span>
+                    <span class="text-[#6B7280]">Kat 1 · Yer 1–3 · Boş yer (B)</span>
+                  </div>
+                  <span class="border border-[#9CA3AF] bg-white px-2 py-1 font-mono text-[11px]">Görevde</span>
+                </div>
+
+                <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-semibold text-[#2B3035]">Burgu 500g</span>
+                    <span class="text-[#6B7280]">Kat 2 · Yer 4–5 · Boş yer (B)</span>
+                  </div>
+                  <span class="border border-[#9CA3AF] bg-white px-2 py-1 font-mono text-[11px]">Öneri bekliyor</span>
+                </div>
+
+                <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-semibold text-[#2B3035]">Penne 500g</span>
+                    <span class="text-[#6B7280]">Kat 2 · Yer 12 · Yanlış ürün (Y)</span>
+                  </div>
+                  <span class="border border-[#9CA3AF] bg-white px-2 py-1 font-mono text-[11px]">Öneri bekliyor</span>
+                </div>
+
+                <div class="border border-[#C1C7CE] bg-[#FAFAFB] p-3 flex items-center justify-between gap-2">
+                  <div class="flex flex-col gap-0.5">
+                    <span class="font-semibold text-[#2B3035]">Fiyonk 500g</span>
+                    <span class="text-[#6B7280]">Kat 3 · Yer 1–8 · Fiyat uyuşmazlığı (₺)</span>
+                  </div>
+                  <span class="border border-[#9CA3AF] bg-white px-2 py-1 font-mono text-[11px]">Görevde</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gün İçi Doluluk Grafiği Yer Tutucusu -->
+            <div class="flex-1 border border-[#C1C7CE] bg-white p-5 flex flex-col justify-between gap-3">
+              <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-2.5">
+                <h2 class="text-[16px] font-bold text-[#2B3035]">Gün İçi Doluluk Grafiği</h2>
+                <span class="font-mono text-[12px] border border-[#C1C7CE] px-2 py-0.5 text-[#6B7280]">Çizgi Grafik Yer Tutucu</span>
+              </div>
+
+              <div class="flex-1 border border-dashed border-[#C1C7CE] bg-[#FAFAFB] p-3 flex flex-col justify-between">
+                <svg viewBox="0 0 440 160" class="w-full h-[150px]" aria-label="Gün içi doluluk çizgi grafiği yer tutucusu">
+                  <!-- Yatay ızgara çizgileri -->
+                  <line x1="36" y1="20" x2="420" y2="20" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="36" y1="75" x2="420" y2="75" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="4 4" />
+                  <line x1="36" y1="130" x2="420" y2="130" stroke="#9CA3AF" stroke-width="1" />
+                  <!-- Y ekseni -->
+                  <line x1="36" y1="15" x2="36" y2="130" stroke="#9CA3AF" stroke-width="1" />
+                  <!-- Y etiketleri -->
+                  <text x="4" y="24" font-size="10" fill="#6B7280" font-family="monospace">%100</text>
+                  <text x="10" y="79" font-size="10" fill="#6B7280" font-family="monospace">%50</text>
+                  <text x="16" y="134" font-size="10" fill="#6B7280" font-family="monospace">%0</text>
+                  <!-- Basit gri çizgi grafik yer tutucusu -->
+                  <polyline
+                    fill="none"
+                    stroke="#41474D"
+                    stroke-width="2"
+                    points="44,32 108,35 172,48 236,38 300,44 364,52 414,40"
+                  />
+                  <!-- Veri noktaları -->
+                  <circle cx="44" cy="32" r="3" fill="#41474D" />
+                  <circle cx="108" cy="35" r="3" fill="#41474D" />
+                  <circle cx="172" cy="48" r="3" fill="#41474D" />
+                  <circle cx="236" cy="38" r="3" fill="#41474D" />
+                  <circle cx="300" cy="44" r="3" fill="#41474D" />
+                  <circle cx="364" cy="52" r="3" fill="#41474D" />
+                  <circle cx="414" cy="40" r="3" fill="#41474D" />
+                  <!-- X etiketleri -->
+                  <text x="36" y="148" font-size="10" fill="#6B7280" font-family="monospace">08:00</text>
+                  <text x="156" y="148" font-size="10" fill="#6B7280" font-family="monospace">10:00</text>
+                  <text x="280" y="148" font-size="10" fill="#6B7280" font-family="monospace">12:00</text>
+                  <text x="394" y="148" font-size="10" fill="#6B7280" font-family="monospace">14:32</text>
+                </svg>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+</body>
+</html>

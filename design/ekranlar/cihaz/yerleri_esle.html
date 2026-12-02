@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=800, initial-scale=1.0">
+  <title>Raf Cihazı — Yerleri Eşle (800×480) — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .unmapped-stripes {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FEF3C7,
+        #FEF3C7 4px,
+        #F59E0B 4px,
+        #F59E0B 8px
+      );
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased m-0 p-0">
+
+  <!-- 5 inç Yatay Dokunmatik Ekran: Tam 800×480 piksel -->
+  <div class="w-[800px] h-[480px] overflow-hidden bg-surface text-on-surface flex flex-col">
+
+    <!-- Üst Çubuk (48 px) -->
+    <header class="h-[48px] shrink-0 bg-card border-b border-outline px-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+        </span>
+        <span class="font-headline text-[20px] font-bold text-on-surface whitespace-nowrap">RafGöz · Pi-A1 · Raf A1</span>
+      </div>
+
+      <div class="inline-flex items-center gap-2 shrink-0 px-3 py-0.5 rounded-full bg-filled border-2 border-filled-border text-on-filled">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-filled-border shrink-0" aria-hidden="true"></span>
+        <span class="font-mono text-[20px] font-semibold tabular-nums whitespace-nowrap leading-tight">Sunucu: Bağlı · 07:28:40</span>
+      </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="flex-1 min-h-0 px-3 pt-2.5 pb-1.5 flex flex-col gap-1.5">
+
+      <!-- İki Sütunlu Alan -->
+      <div class="flex-1 min-h-0 flex items-stretch gap-3">
+
+        <!-- Sol Alan (%58): Referans Karesi (4 × 16) + İlerleme Çubuğu -->
+        <section class="w-[58%] min-h-0 flex flex-col gap-2">
+          <div class="flex-1 min-h-0 bg-card border-2 border-outline rounded p-2.5 flex flex-col justify-between gap-1.5">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-[20px] font-semibold text-on-surface leading-tight whitespace-nowrap">Referans karesi · 4 × 16</span>
+              <div class="flex items-center gap-4">
+                <span class="inline-flex items-center gap-1.5 font-body text-[20px] font-semibold text-on-filled leading-tight whitespace-nowrap">
+                  <span class="inline-block w-3.5 h-3.5 rounded-sm bg-filled border-2 border-filled-border shrink-0" aria-hidden="true"></span>
+                  Eşlendi
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-body text-[20px] font-semibold text-[#92400E] leading-tight whitespace-nowrap">
+                  <span class="inline-block w-3.5 h-3.5 rounded-sm unmapped-stripes border border-[#D97706] shrink-0" aria-hidden="true"></span>
+                  Eşlenmedi
+                </span>
+              </div>
+            </div>
+
+            <!-- 4 Kat × 16 Kutu -->
+            <div class="flex-1 min-h-0 flex flex-col justify-between gap-1.5 py-0.5">
+              <!-- Kat 1 (16 yeşil eşlendi) -->
+              <div class="flex-1 flex items-stretch gap-1">
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+              </div>
+              <!-- Kat 2 (16 yeşil eşlendi) -->
+              <div class="flex-1 flex items-stretch gap-1">
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+              </div>
+              <!-- Kat 3 (16 yeşil eşlendi) -->
+              <div class="flex-1 flex items-stretch gap-1">
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+              </div>
+              <!-- Kat 4 (14 yeşil eşlendi + Yer 15–16 turuncu çizgili eşlenmedi & kalın çerçeveyle seçili) -->
+              <div class="flex-1 flex items-stretch gap-1">
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <div class="flex-1 rounded-sm bg-filled border-2 border-filled-border"></div>
+                <!-- Yer 15-16 seçili grup -->
+                <div class="flex-[2] flex items-stretch gap-1 p-0.5 rounded bg-[#FEF3C7] border-[3px] border-primary">
+                  <div class="flex-1 rounded-sm unmapped-stripes border border-[#D97706]"></div>
+                  <div class="flex-1 rounded-sm unmapped-stripes border border-[#D97706]"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- İlerleme Çubuğu -->
+          <div class="shrink-0 bg-card border border-outline rounded px-3 py-1.5 flex items-center gap-3">
+            <div class="flex-1 h-3 rounded-full bg-neutral-badge overflow-hidden border border-outline">
+              <div class="h-full bg-filled-border rounded-full" style="width: 96.875%;"></div>
+            </div>
+            <span class="font-mono text-[20px] font-semibold text-on-surface tabular-nums whitespace-nowrap leading-tight">62/64 yer eşlendi</span>
+          </div>
+        </section>
+
+        <!-- Sağ Alan (%42): Başlık, Kaydırılabilir Ürün Seçimi, [Ata] ve [Geri] -->
+        <aside class="w-[42%] min-h-0 flex flex-col gap-1.5">
+          <!-- Başlık -->
+          <div class="shrink-0">
+            <h1 class="font-headline text-[21px] font-bold text-on-surface leading-tight">Kat 4 · Yer 15–16</h1>
+            <p class="font-body text-[20px] text-on-surface-muted leading-tight">Ürün seç (simüle ERP)</p>
+          </div>
+
+          <!-- 4 Büyük Seçenek Düğmesi + İnce Kaydırma Çubuğu -->
+          <div class="flex-1 min-h-0 flex items-stretch gap-1.5">
+            <div class="flex-1 min-h-0 flex flex-col justify-between gap-1.5">
+              <!-- Seçili Seçenek: Mantı 500g -->
+              <button type="button" class="flex-1 min-h-[60px] rounded bg-card text-primary border-[3px] border-primary px-3 flex items-center justify-between gap-2 font-headline text-[20px] font-bold">
+                <span>Mantı 500g</span>
+                <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">check_circle</span>
+              </button>
+
+              <!-- Seçenek 2: Tel Şehriye 500g -->
+              <button type="button" class="flex-1 min-h-[60px] rounded bg-card text-on-surface border border-outline px-3 flex items-center justify-between gap-2 font-body text-[20px] font-semibold active:bg-neutral-badge">
+                <span>Tel Şehriye 500g</span>
+              </button>
+
+              <!-- Seçenek 3: Arpa Şehriye 500g -->
+              <button type="button" class="flex-1 min-h-[60px] rounded bg-card text-on-surface border border-outline px-3 flex items-center justify-between gap-2 font-body text-[20px] font-semibold active:bg-neutral-badge">
+                <span>Arpa Şehriye 500g</span>
+              </button>
+
+              <!-- Seçenek 4: Fiyonk 500g -->
+              <button type="button" class="flex-1 min-h-[60px] rounded bg-card text-on-surface border border-outline px-3 flex items-center justify-between gap-2 font-body text-[20px] font-semibold active:bg-neutral-badge">
+                <span>Fiyonk 500g</span>
+              </button>
+            </div>
+
+            <!-- İnce Kaydırma Çubuğu Göstergesi -->
+            <div class="w-1.5 shrink-0 rounded-full bg-neutral-badge border border-outline/40 py-0.5 flex flex-col">
+              <div class="w-full h-[55%] rounded-full bg-on-surface-muted/60"></div>
+            </div>
+          </div>
+
+          <!-- Alt Düğmeler: Birincil [Ata] ve İkincil [Geri] -->
+          <div class="shrink-0 grid grid-cols-2 gap-2">
+            <button type="button" class="min-h-[60px] rounded bg-primary text-on-primary border-2 border-primary px-3 flex items-center justify-center gap-1.5 font-headline text-[21px] font-bold active:opacity-85">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">check</span>
+              <span>Ata</span>
+            </button>
+            <button type="button" class="min-h-[60px] rounded bg-card text-primary border-2 border-primary px-3 flex items-center justify-center gap-1.5 font-headline text-[20px] font-bold active:bg-neutral-badge">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+              <span>Geri</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- En Alt Gri Not (en az 20 px) -->
+      <p class="shrink-0 font-body text-[20px] text-on-surface-muted leading-tight text-center">
+        Eşleme, web panelindeki Referans Onayı ile birlikte geçerli olur.
+      </p>
+
+    </main>
+  </div>
+
+
+
+</body></html>

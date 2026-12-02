@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=800, initial-scale=1.0">
+  <title>Wireframe — Pi 5 inç Cihaz Ekranı (800×480)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-shadow: none !important; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: #FFFFFF;
+      color: #41474D;
+    }
+  </style>
+</head>
+<body class="bg-white text-[#41474D] antialiased m-0 p-0">
+
+  <!-- 800 × 480 Yatay Gömülü Dokunmatik Ekran Wireframe -->
+  <div class="w-[800px] h-[480px] overflow-hidden bg-white text-[#41474D] border border-[#C1C7CE] flex flex-col">
+
+    <!-- Üst Durum Şeridi -->
+    <header class="shrink-0 border-b border-[#C1C7CE] bg-[#FAFAFB] px-3 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-bold text-[17px] text-[#2B3035] whitespace-nowrap">RafGöz Uç Cihaz · Pi-A1 · Raf A1</span>
+        <span class="border border-[#C1C7CE] bg-white px-2 py-0.5 text-[14px] text-[#6B7280] whitespace-nowrap">Oturum açılmaz</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="border border-[#C1C7CE] bg-white px-2 py-0.5 font-mono text-[14px] text-[#41474D] whitespace-nowrap">14:32:20 · 20 sn</span>
+        <span class="border border-[#41474D] bg-[#E5E7EB] px-2.5 py-0.5 text-[14px] font-semibold text-[#1F2937] whitespace-nowrap">Sunucu Bağlı</span>
+      </div>
+    </header>
+
+    <!-- Ana İçerik (Sol %65 + Sağ %35) -->
+    <main class="flex-1 min-h-0 p-3 flex items-stretch gap-3">
+
+      <!-- Sol Ana Alan (%65): Referans Karesi Yer Tutucu + 4×16 Yer Göstergesi -->
+      <section class="w-[65%] min-h-0 flex flex-col gap-2.5">
+
+        <!-- Çapraz Çizgili Referans Karesi Yer Tutucu Kutusu -->
+        <div class="flex-1 min-h-0 relative border-2 border-[#9CA3AF] bg-[#F3F4F6] flex items-center justify-center overflow-hidden">
+          <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#C1C7CE" stroke-width="0.6" />
+            <line x1="100" y1="0" x2="0" y2="100" stroke="#C1C7CE" stroke-width="0.6" />
+          </svg>
+          <div class="relative z-10 border border-[#9CA3AF] bg-white px-4 py-2 text-center">
+            <p class="text-[17px] font-semibold text-[#2B3035]">Referans Karesi — Yalnızca Cihazda Kalır</p>
+          </div>
+        </div>
+
+        <!-- 4 × 16 Yer Göstergesi -->
+        <div class="shrink-0 border border-[#C1C7CE] bg-[#FAFAFB] p-2 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-[16px] text-[#41474D]">
+            <span class="font-semibold">4 × 16 Yer Göstergesi</span>
+            <span class="font-mono font-semibold text-[#41474D]">59/64</span>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <!-- Kat 1 -->
+            <div class="grid gap-1 h-4" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+              <div class="border border-dashed border-[#41474D] bg-[#E5E7EB]"></div>
+              <div class="border border-dashed border-[#41474D] bg-[#E5E7EB]"></div>
+              <div class="border border-dashed border-[#41474D] bg-[#E5E7EB]"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+            </div>
+            <!-- Kat 2 -->
+            <div class="grid gap-1 h-4" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-dashed border-[#41474D] bg-[#E5E7EB]"></div>
+              <div class="border border-dashed border-[#41474D] bg-[#E5E7EB]"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border-2 border-[#41474D] bg-[#D1D5DB]"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+            </div>
+            <!-- Kat 3 -->
+            <div class="grid gap-1 h-4" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+            </div>
+            <!-- Kat 4 -->
+            <div class="grid gap-1 h-4" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+              <div class="border border-[#9CA3AF] bg-white"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sağ Kontrol Sütunu (%35): Özet Metrik Kutusu + İki Büyük Dokunmatik Düğme -->
+      <aside class="w-[35%] min-h-0 flex flex-col justify-between gap-3">
+
+        <!-- Özet Metrik Kutusu -->
+        <div class="flex-1 min-h-0 border border-[#C1C7CE] bg-[#FAFAFB] p-3 flex flex-col justify-between">
+          <span class="text-[18px] font-bold text-[#2B3035] border-b border-[#E5E7EB] pb-1.5">Cihaz Özeti</span>
+
+          <div class="flex flex-col gap-2.5 py-2 text-[17px]">
+            <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-1.5">
+              <span class="text-[#6B7280]">Doluluk</span>
+              <span class="font-mono font-bold text-[#2B3035]">%92</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-[#E5E7EB] pb-1.5">
+              <span class="text-[#6B7280]">Aktif Referans</span>
+              <span class="font-mono font-bold text-[#2B3035]">07:30</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#6B7280]">Kuyruk</span>
+              <span class="font-mono font-bold text-[#2B3035]">0</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- İki Büyük Dokunmatik Düğme (≥ 48 px) -->
+        <div class="shrink-0 flex flex-col gap-2.5">
+          <button
+            type="button"
+            class="w-full min-h-[64px] border-2 border-[#41474D] bg-[#E5E7EB] px-4 flex items-center justify-center text-[20px] font-bold text-[#1F2937]"
+          >
+            Referans al
+          </button>
+          <button
+            type="button"
+            class="w-full min-h-[64px] border-2 border-[#9CA3AF] bg-white px-4 flex items-center justify-center text-[20px] font-semibold text-[#2B3035]"
+          >
+            Yerleri eşle
+          </button>
+        </div>
+
+      </aside>
+
+    </main>
+  </div>
+
+</body>
+</html>

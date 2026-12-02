@@ -1,0 +1,521 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genel Bakış — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Menü (240 px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Marka -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RafGöz</span>
+        </div>
+
+        <!-- Navigasyon -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="#genel-bakis" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Genel Bakış</span>
+            </span>
+          </a>
+
+          <a href="#raf" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raf</span>
+            </span>
+          </a>
+
+          <a href="#uyarilar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Uyarılar</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="#ajan-onerileri" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Ajan Önerileri</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-info -->
+            <span data-component-id="badge-numeric-info" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-info text-on-info tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#gorevler" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Görevler</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-neutral -->
+            <span data-component-id="badge-numeric-neutral" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#fiyat-kontrolu" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fiyat Kontrolü</span>
+            </span>
+          </a>
+
+          <a href="#raporlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raporlar</span>
+            </span>
+          </a>
+
+          <a href="#cihaz-ve-ayarlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cihaz ve Ayarlar</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menü altı salt okunur bilgi -->
+      <div class="p-gutter-md border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Stok verisi: simüle ERP (salt okunur)
+        </p>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Çubuk (64 px) -->
+      <header class="h-topbar-height sticky top-0 z-20 bg-card border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">RafGöz · Demo mağaza · Raf A1</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Ahmet Yılmaz · Mağaza Müdürü</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Çıkış" title="Çıkış" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-card text-on-surface-muted hover:text-on-surface hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Sayfa Başlığı -->
+        <section class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-headline-lg -->
+          <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Genel Bakış</h1>
+          <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+            Son analiz 14:32:20 · her 20 sn
+          </p>
+        </section>
+
+        <!-- En üstte "Şimdi yapılacaklar" kartı -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Şimdi yapılacaklar</h2>
+            </header>
+
+            <div class="divide-y divide-outline">
+              <!-- Madde 1 -->
+              <div class="pb-gutter-md flex items-center justify-between gap-gutter-md flex-wrap lg:flex-nowrap">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-empty text-on-empty font-mono text-mono-sm shrink-0 tabular-nums" data-design-text-token="mono-sm">1</span>
+                  <p class="font-body text-body-md text-on-surface tabular-nums text-pretty" data-design-text-token="body-md">
+                    Burgu 500g · Kat 2 · Yer 4–5 · Boş yer · 15 dk — 2 ajan önerisi: depodaki 4 adeti rafa taşı + 20 adetlik sipariş taslağı
+                  </p>
+                </div>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajan önerisini incele</span>
+                </button>
+              </div>
+
+              <!-- Madde 2 -->
+              <div class="pt-gutter-md flex items-center justify-between gap-gutter-md flex-wrap lg:flex-nowrap">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-wrong-badge text-on-wrong-badge font-mono text-mono-sm shrink-0 tabular-nums" data-design-text-token="mono-sm">2</span>
+                  <p class="font-body text-body-md text-on-surface tabular-nums text-pretty" data-design-text-token="body-md">
+                    Penne 500g · Kat 2 · Yer 12 · Yanlış ürün · 10 dk — 1 ajan önerisi: yanlış ürünü kaldır, yerine Penne 500g koy
+                  </p>
+                </div>
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajan önerisini incele</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gri "Görevde" bölümü -->
+            <div class="bg-surface border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Görevde</span>
+              </div>
+              <div class="divide-y divide-outline">
+                <div class="pb-gutter-sm flex items-center justify-between gap-gutter-md flex-wrap">
+                  <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">
+                    Spagetti 500g · Boş yer · 40 dk · görev 14:20&#39;den beri listede
+                  </p>
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-3 py-1.5 rounded bg-card text-primary border border-primary hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Göreve git</span>
+                  </button>
+                </div>
+
+                <div class="pt-gutter-sm flex items-center justify-between gap-gutter-md flex-wrap">
+                  <p class="font-body text-body-md text-on-surface-muted tabular-nums" data-design-text-token="body-md">
+                    Fiyonk 500g · fiyat etiketi · görev 14:27&#39;den beri listede
+                  </p>
+                  <!-- COMPONENT: button-secondary -->
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-3 py-1.5 rounded bg-card text-primary border border-primary hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Göreve git</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- 4 Gösterge Kartı -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Raf doluluğu</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">%92 (59/64)</p>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Açık uyarı</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4</p>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Bekleyen ajan önerisi</span>
+            <div class="flex items-baseline gap-gutter-sm flex-wrap">
+              <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">(2 görev, 1 sipariş)</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Raf cihazı</span>
+            <div class="flex items-center">
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-filled text-on-filled">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Çalışıyor</span>
+              </span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Altında "Raf A1 – Makarna" Küçük Şema Kartı -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Raf A1 – Makarna</h2>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-3 py-1.5 rounded bg-card text-primary border border-primary hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Raf ekranına git</span>
+              </button>
+            </header>
+
+            <!-- Küçük Raf Şeması (4 satır × 16 kutu) -->
+            <div class="flex flex-col gap-2">
+              <!-- Kat 1 -->
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-20 shrink-0 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kat 1 (üst)</span>
+                <div class="flex-1 flex items-stretch gap-1 h-7">
+                  <div class="flex-[1.06] rounded-sm bg-empty border border-dashed border-empty-border text-on-empty flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">B</div>
+                  <div class="flex-[0.94] rounded-sm bg-empty border border-dashed border-empty-border text-on-empty flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">B</div>
+                  <div class="flex-[1.08] rounded-sm bg-empty border border-dashed border-empty-border text-on-empty flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">B</div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.04] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.92] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.10] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border mr-1.5"></div>
+                  <div class="flex-[1.05] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.08] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.92] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.02] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.98] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.07] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border"></div>
+                </div>
+              </div>
+
+              <!-- Kat 2 -->
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-20 shrink-0 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kat 2</span>
+                <div class="flex-1 flex items-stretch gap-1 h-7">
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.06] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.04] rounded-sm bg-empty border border-dashed border-empty-border text-on-empty flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">B</div>
+                  <div class="flex-[1.04] rounded-sm bg-empty border border-dashed border-empty-border text-on-empty flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">B</div>
+                  <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.07] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.93] rounded-sm bg-filled border border-filled-border mr-1.5"></div>
+                  <div class="flex-[1.02] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.08] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.95] rounded-sm bg-wrong border border-wrong text-on-wrong flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">Y</div>
+                  <div class="flex-[1.04] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.06] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                </div>
+              </div>
+
+              <!-- Kat 3 (altında Yer 1-8 mor ₺ etiketi) -->
+              <div class="flex items-start gap-gutter-md">
+                <span class="w-20 shrink-0 font-label text-label-sm text-on-surface-muted pt-1" data-design-text-token="label-sm">Kat 3</span>
+                <div class="flex-1 flex flex-col gap-1">
+                  <div class="flex items-stretch gap-1 h-7">
+                    <div class="flex-[1.04] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.08] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.93] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.02] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.97] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.06] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border mr-1.5"></div>
+                    <div class="flex-[1.05] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.07] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.92] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.03] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.98] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[1.05] rounded-sm bg-filled border border-filled-border"></div>
+                    <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border"></div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <div class="h-4 rounded-sm bg-price-badge border border-price px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-price-badge" data-design-text-token="body-sm">Fiyonk 500g</span>
+                      <span class="inline-flex items-center justify-center px-1 rounded-full bg-price text-on-price font-mono text-mono-sm leading-none" data-design-text-token="mono-sm">₺</span>
+                    </div>
+                    <div class="h-4 rounded-sm bg-surface border border-outline"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Kat 4 -->
+              <div class="flex items-center gap-gutter-md">
+                <span class="w-20 shrink-0 font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kat 4 (alt)</span>
+                <div class="flex-1 flex items-stretch gap-1 h-7">
+                  <div class="flex-[0.95] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.06] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.08] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.04] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.93] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.05] rounded-sm bg-filled border border-filled-border mr-1.5"></div>
+                  <div class="flex-[0.97] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.06] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.92] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.08] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.96] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.04] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[0.94] rounded-sm bg-filled border border-filled-border"></div>
+                  <div class="flex-[1.03] rounded-sm bg-filled border border-filled-border"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Kompakt Lejant -->
+            <div class="pt-gutter-sm border-t border-outline flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-block w-3.5 h-3.5 rounded-sm bg-filled border border-filled-border" aria-hidden="true"></span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Dolu</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-sm bg-empty border border-dashed border-empty-border text-on-empty font-mono text-mono-sm leading-none" aria-hidden="true">B</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Boş yer (B)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-sm bg-wrong text-on-wrong font-mono text-mono-sm leading-none" aria-hidden="true">Y</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Yanlış ürün (Y)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 rounded-full bg-price text-on-price font-mono text-mono-sm leading-none" aria-hidden="true">₺</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fiyat uyuşmazlığı (₺)</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- En altta küçük "Bugün doluluk" çizgi grafiği (hedef çizgisi yok) -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bugün doluluk</h2>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">07:30 – 14:32</span>
+            </header>
+
+            <!-- Çizgi grafiği (hedef çizgisi yok) -->
+            <div class="w-full overflow-x-auto">
+              <svg viewBox="0 0 880 150" class="w-full h-36" role="img" aria-label="Bugün doluluk çizgi grafiği: 07:30 yüzde 100, 11:02 yüzde 98, 11:40 yüzde 100, 13:52 yüzde 95, 14:17 yüzde 92, 14:32 yüzde 92">
+                <!-- Yatay kılavuz çizgileri (%100, %95, %90) -->
+                <line x1="56" y1="24" x2="848" y2="24" stroke="#EDEEF1" stroke-width="1"></line>
+                <line x1="56" y1="64" x2="848" y2="64" stroke="#EDEEF1" stroke-width="1"></line>
+                <line x1="56" y1="104" x2="848" y2="104" stroke="#C1C7CE" stroke-width="1"></line>
+
+                <!-- Y ekseni etiketleri -->
+                <text x="44" y="28" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">%100</text>
+                <text x="44" y="68" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">%95</text>
+                <text x="44" y="108" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">%90</text>
+
+                <!-- Veri çizgisi: 100->24, 98->40, 100->24, 95->64, 92->88, 92->88 -->
+                <polyline fill="none" stroke="#003653" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="90,24 236,40 382,24 528,64 674,88 820,88"></polyline>
+
+                <!-- Veri noktaları -->
+                <circle cx="90" cy="24" r="4" fill="#003653"></circle>
+                <circle cx="236" cy="40" r="4" fill="#003653"></circle>
+                <circle cx="382" cy="24" r="4" fill="#003653"></circle>
+                <circle cx="528" cy="64" r="4" fill="#003653"></circle>
+                <circle cx="674" cy="88" r="4" fill="#003653"></circle>
+                <circle cx="820" cy="88" r="4" fill="#003653"></circle>
+
+                <!-- Nokta değerleri ve X ekseni saatleri -->
+                <text x="90" y="14" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%100</text>
+                <text x="90" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">07:30</text>
+
+                <text x="236" y="30" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%98</text>
+                <text x="236" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">11:02</text>
+
+                <text x="382" y="14" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%100</text>
+                <text x="382" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">11:40</text>
+
+                <text x="528" y="54" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%95</text>
+                <text x="528" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">13:52</text>
+
+                <text x="674" y="78" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%92</text>
+                <text x="674" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">14:17</text>
+
+                <text x="820" y="78" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="11" font-weight="600">%92</text>
+                <text x="820" y="126" text-anchor="middle" fill="#41474D" font-family="Source Code Pro, monospace" font-size="11">14:32</text>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

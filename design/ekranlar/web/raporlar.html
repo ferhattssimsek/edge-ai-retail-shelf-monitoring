@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raporlar · Günlük özetler — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Menü (240 px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Marka -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RafGöz</span>
+        </div>
+
+        <!-- Navigasyon -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="#genel-bakis" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Genel Bakış</span>
+            </span>
+          </a>
+
+          <a href="#raf" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raf</span>
+            </span>
+          </a>
+
+          <a href="#uyarilar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Uyarılar</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="#ajan-onerileri" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Ajan Önerileri</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-info -->
+            <span data-component-id="badge-numeric-info" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-info text-on-info tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#gorevler" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Görevler</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-neutral -->
+            <span data-component-id="badge-numeric-neutral" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#fiyat-kontrolu" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fiyat Kontrolü</span>
+            </span>
+          </a>
+
+          <a href="#raporlar" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Raporlar</span>
+            </span>
+          </a>
+
+          <a href="#cihaz-ve-ayarlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cihaz ve Ayarlar</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menü altı salt okunur bilgi -->
+      <div class="p-gutter-md border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Stok verisi: simüle ERP (salt okunur)
+        </p>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Çubuk (64 px) -->
+      <header class="h-topbar-height sticky top-0 z-20 bg-card border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">RafGöz · Demo mağaza · Raf A1</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Ahmet Yılmaz · Mağaza Müdürü</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Çıkış" title="Çıkış" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-card text-on-surface-muted hover:text-on-surface hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Sayfa Başlığı ve Tarih Aralığı Seçici -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <!-- COMPONENT: typography-headline-lg -->
+            <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Raporlar</h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Raf A1 – Makarna · Günlük özetler
+            </p>
+          </div>
+
+          <div>
+            <div role="group" aria-label="Tarih aralığı seçici" class="inline-flex rounded border border-outline bg-card p-1 gap-1">
+              <button type="button" aria-pressed="false" class="px-3 py-1.5 rounded-sm font-label text-label-md text-on-surface-muted hover:bg-surface hover:text-on-surface" data-design-text-token="label-md">Bugün</button>
+              <button type="button" aria-pressed="true" class="px-3 py-1.5 rounded-sm bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">Son 7 gün</button>
+              <button type="button" aria-pressed="false" class="px-3 py-1.5 rounded-sm font-label text-label-md text-on-surface-muted hover:bg-surface hover:text-on-surface" data-design-text-token="label-md">Son 30 gün</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3 Özet Kartı -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Ortalama raf doluluğu</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">%94</p>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Açılan uyarı</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">39</p>
+          </article>
+
+          <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="h-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col justify-between gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Onaylanan öneri</span>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">26</p>
+          </article>
+        </section>
+
+        <!-- Çizgi Grafik: Günlük ortalama doluluk -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Günlük ortalama doluluk</h2>
+            </header>
+
+            <div class="w-full">
+              <svg viewBox="0 0 760 220" class="w-full h-56 overflow-visible" role="img" aria-label="Günlük ortalama doluluk grafiği: 20 Kas %94, 21 Kas %93, 22 Kas %95, 23 Kas %92, 24 Kas %94, 25 Kas %93, 26 Kas %96">
+                <!-- Yatay Kılavuz Çizgileri (%100, %95, %90) -->
+                <line x1="56" y1="24" x2="720" y2="24" stroke="#C1C7CE" stroke-width="1" stroke-dasharray="3 3"></line>
+                <text x="44" y="28" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="12">%100</text>
+
+                <line x1="56" y1="99" x2="720" y2="99" stroke="#C1C7CE" stroke-width="1" stroke-dasharray="3 3"></line>
+                <text x="44" y="103" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="12">%95</text>
+
+                <line x1="56" y1="174" x2="720" y2="174" stroke="#C1C7CE" stroke-width="1"></line>
+                <text x="44" y="178" text-anchor="end" fill="#41474D" font-family="Source Code Pro, monospace" font-size="12">%90</text>
+
+                <!-- Doluluk Çizgisi -->
+                <polyline fill="none" stroke="#003653" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="86,114 186,129 286,99 386,144 486,114 586,129 686,84"></polyline>
+
+                <!-- 20 Kas (%94) -->
+                <circle cx="86" cy="114" r="4.5" fill="#003653"></circle>
+                <text x="86" y="101" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%94</text>
+                <text x="86" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">20 Kas</text>
+
+                <!-- 21 Kas (%93) -->
+                <circle cx="186" cy="129" r="4.5" fill="#003653"></circle>
+                <text x="186" y="116" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%93</text>
+                <text x="186" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">21 Kas</text>
+
+                <!-- 22 Kas (%95) -->
+                <circle cx="286" cy="99" r="4.5" fill="#003653"></circle>
+                <text x="286" y="86" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%95</text>
+                <text x="286" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">22 Kas</text>
+
+                <!-- 23 Kas (%92) -->
+                <circle cx="386" cy="144" r="4.5" fill="#003653"></circle>
+                <text x="386" y="131" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%92</text>
+                <text x="386" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">23 Kas</text>
+
+                <!-- 24 Kas (%94) -->
+                <circle cx="486" cy="114" r="4.5" fill="#003653"></circle>
+                <text x="486" y="101" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%94</text>
+                <text x="486" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">24 Kas</text>
+
+                <!-- 25 Kas (%93) -->
+                <circle cx="586" cy="129" r="4.5" fill="#003653"></circle>
+                <text x="586" y="116" text-anchor="middle" fill="#1A1C1E" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%93</text>
+                <text x="586" y="196" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="12">25 Kas</text>
+
+                <!-- 26 Kas (%96 · içi boş, bugün, sürüyor) -->
+                <circle cx="686" cy="84" r="5" fill="#FFFFFF" stroke="#003653" stroke-width="2.5"></circle>
+                <text x="686" y="70" text-anchor="middle" fill="#003653" font-family="Source Code Pro, monospace" font-size="12" font-weight="600">%96</text>
+                <text x="686" y="196" text-anchor="middle" fill="#1A1C1E" font-family="Instrument Sans, sans-serif" font-size="12" font-weight="600">26 Kas</text>
+                <text x="686" y="212" text-anchor="middle" fill="#41474D" font-family="Instrument Sans, sans-serif" font-size="11">bugün, sürüyor</text>
+              </svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Günlük Özet Tablosu -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline">
+                    <th class="py-2.5 pr-4 font-label text-label-sm text-on-surface-muted whitespace-nowrap" data-design-text-token="label-sm">Tarih</th>
+                    <th class="py-2.5 px-4 font-label text-label-sm text-on-surface-muted text-right whitespace-nowrap" data-design-text-token="label-sm">Ortalama doluluk</th>
+                    <th class="py-2.5 px-4 font-label text-label-sm text-on-surface-muted text-right whitespace-nowrap" data-design-text-token="label-sm">Analiz sayısı</th>
+                    <th class="py-2.5 px-4 font-label text-label-sm text-on-surface-muted text-right whitespace-nowrap" data-design-text-token="label-sm">Açılan uyarı</th>
+                    <th class="py-2.5 pl-4 font-label text-label-sm text-on-surface-muted text-right whitespace-nowrap" data-design-text-token="label-sm">Onaylanan öneri</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">26 Kas (bugün)</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%96</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">1.267</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">5</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">3</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">25 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%93</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">7</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">5</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">24 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%94</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">4</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">3</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">23 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%92</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">9</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">6</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">22 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%95</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">3</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">21 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%93</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">6</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">4</td>
+                  </tr>
+                  <tr class="hover:bg-surface">
+                    <td class="py-2.5 pr-4 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">20 Kas</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">%94</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">2.160</td>
+                    <td class="py-2.5 px-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">5</td>
+                    <td class="py-2.5 pl-4 font-mono text-mono-sm text-on-surface text-right tabular-nums" data-design-text-token="mono-sm">3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- "Ajan ve kural tabanlı öneri özeti" Bilgi Kartı -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">auto_awesome</span>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ajan ve kural tabanlı öneri özeti</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md py-gutter-xs">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Dil modeli önerisi</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">30 öneri · 24 onaylandı</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kural tabanlı yedek öneri</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3 öneri · 2 onaylandı</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Öneri onay oranı</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">%78,8 (26/33)</span>
+              </div>
+            </div>
+
+            <p class="font-body text-body-sm text-on-surface-muted pt-gutter-xs border-t border-outline text-pretty" data-design-text-token="body-sm">
+              Dil modeline ulaşılamayan 3 durumda öneri kural motoru ve şablon gerekçeyle üretildi. Sayılar her iki modda da kural motorundan hesaplanır.
+            </p>
+          </article>
+        </section>
+
+        <!-- En Alt Gri Not -->
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Ayrıntılı analiz kayıtları 30 gün sonra günlük özete indirgenir. Mağaza açıkken günde 12 saat, 20 saniyede bir analiz.
+        </p>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>

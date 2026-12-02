@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sipariş taslağını onayla — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="relative min-h-[1024px] bg-surface text-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Arka plan: Ajan Önerileri ekranı -->
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" aria-hidden="true" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Menü (240 px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]">view_quilt</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RafGöz</span>
+        </div>
+
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#genel-bakis" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">dashboard</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Genel Bakış</span>
+            </span>
+          </a>
+
+          <a href="#raf" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">shelves</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raf</span>
+            </span>
+          </a>
+
+          <a href="#uyarilar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">warning</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Uyarılar</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="#ajan-onerileri" class="flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">auto_awesome</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajan Önerileri</span>
+            </span>
+            <span data-component-id="badge-numeric-info" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-info text-on-info tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#gorevler" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">checklist</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Görevler</span>
+            </span>
+            <span data-component-id="badge-numeric-neutral" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#fiyat-kontrolu" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fiyat Kontrolü</span>
+            </span>
+          </a>
+
+          <a href="#raporlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raporlar</span>
+            </span>
+          </a>
+
+          <a href="#cihaz-ve-ayarlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]">settings</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cihaz ve Ayarlar</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+          Stok verisi: simüle ERP (salt okunur)
+        </p>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan (arka plan) -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-topbar-height bg-card border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">RafGöz · Demo mağaza · Raf A1</span>
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Ahmet Yılmaz · Mağaza Müdürü</span>
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-card text-on-surface-muted">
+            <span class="material-symbols-outlined text-[20px]">logout</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Sayfa Başlığı -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Ajan Önerileri</h1>
+          <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+            Son analiz 14:32:20 · her 20 sn
+          </p>
+        </section>
+
+        <!-- Üstte açıklama -->
+        <section>
+          <div class="bg-card border border-outline rounded p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Sayıları kural motoru hesaplar; öncelik ve gerekçeyi dil modeli servisi (LLM) yazar, dil modeline görüntü gönderilmez. Onayladığınız görev önerisi Görevler listesine girer; görevi o an mağazadaki personele siz iletirsiniz. Sistem tedarikçiye sipariş göndermez.
+            </p>
+          </div>
+        </section>
+
+        <!-- Öneri Kartları (3 adet) -->
+        <section class="flex flex-col gap-gutter-md">
+
+          <!-- Kart 1 · Görev önerisi · Onay bekliyor -->
+          <article class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-empty text-on-empty font-label text-label-sm" data-design-text-token="label-sm">Görev önerisi</span>
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-info text-on-info">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Onay bekliyor</span>
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Kat 2 · Yer 4–5 · 15 dk</span>
+            </header>
+
+            <h2 class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">
+              Burgu 500g — depodaki 4 adeti rafa taşı
+            </h2>
+
+            <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Gerekçe (dil modeli)</span>
+              <p class="font-body text-body-md text-on-surface text-pretty tabular-nums" data-design-text-token="body-md">
+                Burgu 500g, Kat 2 · Yer 4–5&#39;te 15 dakikadır boş. Depoda 4 adet var; önce bunların rafa taşınması öneriliyor.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-1">
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Onayla</span>
+              </span>
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-card text-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Reddet</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- Kart 2 · Sipariş taslağı · Onay bekliyor -->
+          <article class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge font-label text-label-sm" data-design-text-token="label-sm">Sipariş taslağı</span>
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-info text-on-info">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Onay bekliyor</span>
+                </span>
+              </div>
+            </header>
+
+            <h2 class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">
+              Burgu 500g · 20 adet
+            </h2>
+
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ajan neye dayandı?</span>
+              <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                Raf 2 yer boş (15 dk) · Depo 4 adet · Açık sipariş 0 · Raf derinliği 6 · Güvenlik stoğu 12
+              </p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Miktar nasıl hesaplandı?</span>
+              <p class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">
+                I = (F − f) × d = (8 − 6) × 6 = 12 · Q = max(0, I − D − O + G) = max(0, 12 − 4 − 0 + 12) = 20 adet
+              </p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                F: referanstaki yer · f: dolu yer · d: raf derinliği · D: depo · O: açık sipariş · G: güvenlik stoğu
+              </p>
+            </div>
+
+            <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Gerekçe (dil modeli)</span>
+              <p class="font-body text-body-md text-on-surface text-pretty tabular-nums" data-design-text-token="body-md">
+                Depodaki 4 adet, 2 boş yerin gerektirdiği 12 adeti karşılamıyor ve açık sipariş yok. Kural motorunun hesapladığı 20 adetlik taslak onayınıza sunuldu.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Gerekçedeki sayılar araç çıktılarıyla karşılaştırıldı: uyumlu
+              </p>
+              <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+                Ajan adımları: referans_getir → tespit_gecmisi → stok_sorgula → siparis_miktari_hesapla (4/8)
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-1">
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Onayla</span>
+              </span>
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-card text-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Reddet</span>
+              </span>
+            </footer>
+          </article>
+
+          <!-- Kart 3 · Görev önerisi · Onay bekliyor -->
+          <article class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge font-label text-label-sm" data-design-text-token="label-sm">Görev önerisi</span>
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-info text-on-info">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Onay bekliyor</span>
+                </span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">Kat 2 · Yer 12 · 10 dk</span>
+            </header>
+
+            <h2 class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">
+              Penne 500g — yanlış ürünü kaldır, yerine Penne 500g koy
+            </h2>
+
+            <div class="bg-surface border border-outline rounded p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Gerekçe (dil modeli)</span>
+              <p class="font-body text-body-md text-on-surface text-pretty tabular-nums" data-design-text-token="body-md">
+                Penne 500g&#39;nin yerinde (Kat 2 · Yer 12) 10 dakikadır başka bir ürün duruyor. Yanlış ürünün kaldırılıp yerine Penne 500g konması öneriliyor.
+              </p>
+            </div>
+
+            <footer class="flex items-center gap-gutter-sm pt-1">
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Onayla</span>
+              </span>
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-card text-primary border border-primary">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Reddet</span>
+              </span>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Altta "Geçmiş" sekmeleri -->
+        <section>
+          <article class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Geçmiş</h2>
+
+              <div class="flex items-center gap-gutter-md border-b border-outline">
+                <span class="pb-2 border-b-2 border-primary text-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">Kabul edilenler (4)</span>
+                <span class="pb-2 border-b-2 border-transparent text-on-surface-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">Reddedilenler (1)</span>
+                <span class="pb-2 border-b-2 border-transparent text-on-surface-muted font-label text-label-md tabular-nums" data-design-text-token="label-md">Geçersiz (0)</span>
+              </div>
+            </header>
+
+            <ul class="divide-y divide-outline">
+              <li class="py-2.5 flex items-center justify-between gap-gutter-md flex-wrap">
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                  Spagetti 500g — depodan 18 adet rafa taşı · onaylandı 14:20 → Görevler
+                </span>
+              </li>
+              <li class="py-2.5 flex items-center justify-between gap-gutter-md flex-wrap">
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                  Fiyonk 500g — etiketi 27,90 ₺ yap · onaylandı 14:27 → Görevler
+                </span>
+              </li>
+              <li class="py-2.5 flex items-center justify-between gap-gutter-md flex-wrap">
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                  Erişte 500g — depodan 6 adet rafa taşı · onaylandı 11:05 · kendiliğinden kapandı 11:40
+                </span>
+              </li>
+              <li class="py-2.5 flex items-center justify-between gap-gutter-md flex-wrap">
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                  Arpa Şehriye 500g · 18 adet taslak · Onaylandı dün 17:05 · Teslim alındı bugün 09:10
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-filled text-on-filled">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Teslim alındı</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Ortada Modal Pencere (#1A1C1E %40 ve bulanık arka plan, köşe 12 px) -->
+  <div id="onay-penceresi-arkaplan" class="absolute inset-0 z-50 bg-scrim/40 backdrop-blur-sm">
+    <div class="h-[1024px] flex items-center justify-center p-gutter-md" data-stitch-vh="h-[1024px]===h-screen">
+      <div role="dialog" aria-modal="true" aria-labelledby="pencere-baslik" class="w-full max-w-md bg-card text-on-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md shadow-xl">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="pencere-baslik" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">
+            Sipariş taslağını onayla
+          </h2>
+          <!-- COMPONENT: button-modal-close -->
+          <button data-component-id="button-modal-close" data-component-type="button" data-component-variant="icon" type="button" aria-label="Kapat" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:text-on-surface hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="bg-surface border border-outline rounded p-3">
+          <p class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">
+            Burgu 500g · 20 adet
+          </p>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Onaylarsanız taslak ‘Onaylandı’ olarak kaydedilir. Sistem tedarikçiye sipariş göndermez; siparişi siz verirsiniz. Ürün geldiğinde Ajan Önerileri › Geçmiş&#39;ten ‘Teslim alındı’ olarak işaretleyin.
+        </p>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-card text-primary border border-primary hover:bg-surface active:bg-neutral-badge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Vazgeç</span>
+          </button>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Onayla</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+
+
+</body></html>

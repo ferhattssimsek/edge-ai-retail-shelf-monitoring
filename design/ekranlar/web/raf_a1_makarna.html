@@ -1,0 +1,658 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raf A1 – Makarna — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Menü (240 px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Marka -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RafGöz</span>
+        </div>
+
+        <!-- Navigasyon -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="#genel-bakis" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Genel Bakış</span>
+            </span>
+          </a>
+
+          <a href="#raf" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Raf</span>
+            </span>
+          </a>
+
+          <a href="#uyarilar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Uyarılar</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="#ajan-onerileri" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Ajan Önerileri</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-info -->
+            <span data-component-id="badge-numeric-info" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-info text-on-info tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#gorevler" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Görevler</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-neutral -->
+            <span data-component-id="badge-numeric-neutral" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#fiyat-kontrolu" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fiyat Kontrolü</span>
+            </span>
+          </a>
+
+          <a href="#raporlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raporlar</span>
+            </span>
+          </a>
+
+          <a href="#cihaz-ve-ayarlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Cihaz ve Ayarlar</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menü altı salt okunur bilgi -->
+      <div class="p-gutter-md border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Stok verisi: simüle ERP (salt okunur)
+        </p>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Çubuk (64 px) -->
+      <header class="h-topbar-height sticky top-0 z-20 bg-card border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">RafGöz · Demo mağaza · Raf A1</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Ahmet Yılmaz · Mağaza Müdürü</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Çıkış" title="Çıkış" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-card text-on-surface-muted hover:text-on-surface hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Sayfa Başlığı ve Bilgi Satırı -->
+        <section class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <!-- COMPONENT: typography-headline-lg -->
+              <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Raf A1 – Makarna</h1>
+
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-filled text-on-filled">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Pi-A1 · Çalışıyor</span>
+              </span>
+            </div>
+
+            <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+              Son analiz 14:32:20 · her 20 sn
+            </p>
+
+            <div class="flex items-center gap-gutter-sm flex-wrap mt-1">
+              <p class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">
+                Doluluk %92 (59/64) · Aktif referans bugün 07:30 · Kamera hizası: Uygun
+              </p>
+              <div class="relative group inline-flex items-center">
+                <button type="button" id="doluluk-bilgi-btn" aria-label="Doluluk hesaplama açıklaması" aria-expanded="false" aria-controls="doluluk-bilgi-kutu" class="inline-flex items-center justify-center w-6 h-6 rounded-full text-on-surface-muted hover:text-primary hover:bg-neutral-badge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+                </button>
+                <div id="doluluk-bilgi-kutu" role="tooltip" class="hidden group-hover:block group-focus-within:block absolute left-0 top-full mt-1 z-30 w-80 p-3 rounded bg-card border border-outline text-on-surface shadow-sm">
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                    Doluluk = dolu yer / referanstaki yer. Yanlış ürün olan yer dolu sayılır, ayrıca uyarı açılır.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="shrink-0">
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-card text-primary border border-primary hover:bg-surface active:bg-neutral-badge focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ürün ayarları</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Orta Bölüm: Raf Şeması + Seçili Yer Kartı -->
+        <section class="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-gutter-md items-start">
+
+          <!-- Raf Şeması Kartı -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Raf şeması</h2>
+              <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">4 kat × 16 yer</span>
+            </div>
+
+            <!-- 4 Katlı Raf Şeması -->
+            <div class="flex flex-col gap-gutter-md">
+
+              <!-- KAT 1 (üst) -->
+              <div class="flex items-stretch gap-gutter-md">
+                <div class="w-24 shrink-0 flex flex-col justify-center">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kat 1 (üst)</span>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <!-- Ürün grubu adları -->
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Spagetti 500g · Yer 1–8</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Erişte 500g · Yer 9–16</span>
+                  </div>
+                  <!-- 16 kutu (hafifçe farklı genişlikler) -->
+                  <div class="flex items-stretch gap-1 h-12">
+                    <!-- Yer 1-3 Boş (B) -->
+                    <button type="button" aria-label="Kat 1 · Yer 1: Boş yer (B)" class="flex-[1.06] rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty flex flex-col items-center justify-center leading-none">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">B</span>
+                      <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">1</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 2: Boş yer (B)" class="flex-[0.94] rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty flex flex-col items-center justify-center leading-none">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">B</span>
+                      <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">2</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 3: Boş yer (B)" class="flex-[1.08] rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty flex flex-col items-center justify-center leading-none">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">B</span>
+                      <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">3</span>
+                    </button>
+                    <!-- Yer 4-8 Dolu -->
+                    <button type="button" aria-label="Kat 1 · Yer 4: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">4</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 5: Dolu" class="flex-[1.04] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">5</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 6: Dolu" class="flex-[0.92] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 7: Dolu" class="flex-[1.10] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">7</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 8: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center mr-1.5">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">8</span>
+                    </button>
+                    <!-- Yer 9-16 Dolu -->
+                    <button type="button" aria-label="Kat 1 · Yer 9: Dolu" class="flex-[1.05] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">9</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 10: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">10</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 11: Dolu" class="flex-[1.08] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">11</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 12: Dolu" class="flex-[0.92] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">12</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 13: Dolu" class="flex-[1.02] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">13</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 14: Dolu" class="flex-[0.98] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">14</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 15: Dolu" class="flex-[1.07] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">15</span>
+                    </button>
+                    <button type="button" aria-label="Kat 1 · Yer 16: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">16</span>
+                    </button>
+                  </div>
+                  <!-- İnce etiket şeridi -->
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Spagetti 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">21,90 ₺</span>
+                    </div>
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Erişte 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">32,50 ₺</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KAT 2 -->
+              <div class="flex items-stretch gap-gutter-md">
+                <div class="w-24 shrink-0 flex flex-col justify-center">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kat 2</span>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Burgu 500g · Yer 1–8</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Penne 500g · Yer 9–16</span>
+                  </div>
+                  <div class="flex items-stretch gap-1 h-12">
+                    <!-- Yer 1-3 Dolu -->
+                    <button type="button" aria-label="Kat 2 · Yer 1: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 2: Dolu" class="flex-[1.06] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 3: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+                    </button>
+                    <!-- Yer 4-5 Boş (B) ve kalın çerçeveyle seçili -->
+                    <div class="flex-[2.08] flex items-stretch gap-1 p-0.5 rounded-sm ring-2 ring-primary bg-card">
+                      <button type="button" aria-pressed="true" aria-label="Kat 2 · Yer 4: Boş yer (B), seçili" class="flex-[1.04] rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty flex flex-col items-center justify-center leading-none">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">B</span>
+                        <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">4</span>
+                      </button>
+                      <button type="button" aria-pressed="true" aria-label="Kat 2 · Yer 5: Boş yer (B), seçili" class="flex-[1.04] rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty flex flex-col items-center justify-center leading-none">
+                        <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">B</span>
+                        <span class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">5</span>
+                      </button>
+                    </div>
+                    <!-- Yer 6-8 Dolu -->
+                    <button type="button" aria-label="Kat 2 · Yer 6: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 7: Dolu" class="flex-[1.07] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">7</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 8: Dolu" class="flex-[0.93] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center mr-1.5">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">8</span>
+                    </button>
+                    <!-- Yer 9-11 Dolu -->
+                    <button type="button" aria-label="Kat 2 · Yer 9: Dolu" class="flex-[1.02] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">9</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 10: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">10</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 11: Dolu" class="flex-[1.08] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">11</span>
+                    </button>
+                    <!-- Yer 12 Yanlış ürün (Y) -->
+                    <button type="button" aria-label="Kat 2 · Yer 12: Yanlış ürün (Y)" class="flex-[0.95] rounded-sm bg-wrong border border-wrong text-on-wrong flex flex-col items-center justify-center leading-none">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">Y</span>
+                      <span class="font-mono text-mono-sm opacity-90" data-design-text-token="mono-sm">12</span>
+                    </button>
+                    <!-- Yer 13-16 Dolu -->
+                    <button type="button" aria-label="Kat 2 · Yer 13: Dolu" class="flex-[1.04] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">13</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 14: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">14</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 15: Dolu" class="flex-[1.06] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">15</span>
+                    </button>
+                    <button type="button" aria-label="Kat 2 · Yer 16: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center">
+                      <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">16</span>
+                    </button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Burgu 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">21,90 ₺</span>
+                    </div>
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Penne 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">21,90 ₺</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KAT 3 -->
+              <div class="flex items-stretch gap-gutter-md">
+                <div class="w-24 shrink-0 flex flex-col justify-center">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kat 3</span>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Fiyonk 500g · Yer 1–8</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Arpa Şehriye 500g · Yer 9–16</span>
+                  </div>
+                  <div class="flex items-stretch gap-1 h-12">
+                    <button type="button" aria-label="Kat 3 · Yer 1: Dolu" class="flex-[1.04] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">1</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 2: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 3: Dolu" class="flex-[1.08] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">3</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 4: Dolu" class="flex-[0.93] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">4</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 5: Dolu" class="flex-[1.02] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">5</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 6: Dolu" class="flex-[0.97] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 7: Dolu" class="flex-[1.06] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">7</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 8: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center mr-1.5"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">8</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 9: Dolu" class="flex-[1.05] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">9</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 10: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">10</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 11: Dolu" class="flex-[1.07] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">11</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 12: Dolu" class="flex-[0.92] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">12</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 13: Dolu" class="flex-[1.03] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">13</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 14: Dolu" class="flex-[0.98] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">14</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 15: Dolu" class="flex-[1.05] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">15</span></button>
+                    <button type="button" aria-label="Kat 3 · Yer 16: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">16</span></button>
+                  </div>
+                  <!-- İnce etiket şeridi: Yer 1-8 etiketinde mor ₺ -->
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <div class="h-5 rounded-sm bg-price-badge border border-price px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-price-badge" data-design-text-token="body-sm">Fiyonk 500g · Fiyat uyuşmazlığı</span>
+                      <span class="inline-flex items-center justify-center px-1.5 py-0 rounded-full bg-price text-on-price font-mono text-mono-sm" data-design-text-token="mono-sm">₺</span>
+                    </div>
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Arpa Şehriye 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">19,90 ₺</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- KAT 4 (alt) -->
+              <div class="flex items-stretch gap-gutter-md">
+                <div class="w-24 shrink-0 flex flex-col justify-center">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kat 4 (alt)</span>
+                </div>
+                <div class="flex-1 min-w-0 flex flex-col gap-1">
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Tel Şehriye 500g · Yer 1–8</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">Mantı 500g · Yer 9–16</span>
+                  </div>
+                  <div class="flex items-stretch gap-1 h-12">
+                    <button type="button" aria-label="Kat 4 · Yer 1: Dolu" class="flex-[0.95] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">1</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 2: Dolu" class="flex-[1.06] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">2</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 3: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">3</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 4: Dolu" class="flex-[1.08] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">4</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 5: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">5</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 6: Dolu" class="flex-[1.04] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">6</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 7: Dolu" class="flex-[0.93] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">7</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 8: Dolu" class="flex-[1.05] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center mr-1.5"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">8</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 9: Dolu" class="flex-[0.97] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">9</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 10: Dolu" class="flex-[1.06] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">10</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 11: Dolu" class="flex-[0.92] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">11</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 12: Dolu" class="flex-[1.08] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">12</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 13: Dolu" class="flex-[0.96] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">13</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 14: Dolu" class="flex-[1.04] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">14</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 15: Dolu" class="flex-[0.94] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">15</span></button>
+                    <button type="button" aria-label="Kat 4 · Yer 16: Dolu" class="flex-[1.03] rounded-sm bg-filled border border-filled-border text-on-filled flex items-center justify-center"><span class="font-mono text-mono-sm" data-design-text-token="mono-sm">16</span></button>
+                  </div>
+                  <div class="grid grid-cols-2 gap-gutter-sm">
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Tel Şehriye 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">okunamadı</span>
+                    </div>
+                    <div class="h-5 rounded-sm bg-surface border border-outline px-2 flex items-center justify-between">
+                      <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Mantı 500g</span>
+                      <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">64,90 ₺</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Altta Lejant -->
+            <div class="pt-gutter-sm border-t border-outline flex flex-wrap items-center gap-gutter-lg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-block w-4 h-4 rounded-sm bg-filled border border-filled-border" aria-hidden="true"></span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Dolu</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-empty border-2 border-dashed border-empty-border text-on-empty font-mono text-mono-sm font-semibold leading-none" aria-hidden="true">B</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Boş yer (B)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-sm bg-wrong text-on-wrong font-mono text-mono-sm font-semibold leading-none" aria-hidden="true">Y</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Yanlış ürün (Y)</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-price text-on-price font-mono text-mono-sm font-semibold leading-none" aria-hidden="true">₺</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fiyat uyuşmazlığı (₺)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sağda "Seçili yer" Kartı -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Seçili yer</h2>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-empty text-on-empty">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">inventory_2</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Boş yer (2/8)</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <p class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">
+                Burgu 500g · Kat 2 · Yer 4–5
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">15 dk</span>
+                <span class="text-on-surface-muted" aria-hidden="true">·</span>
+                <!-- COMPONENT: badge-info -->
+                <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-0.5 rounded-full bg-info text-on-info">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Öneri bekliyor</span>
+                </span>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                Art arda 2 analizde doğrulandı · bu yerlerde ürün tespit edilmedi
+              </p>
+            </div>
+
+            <footer class="flex flex-col items-start gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary border border-primary hover:opacity-90 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-opacity duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Ajan önerisini incele</span>
+              </button>
+
+              <a href="#uyarilar" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:underline py-1">
+                <span data-design-text-token="label-md">Tüm uyarılar (4)</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Altta "Bugünkü olaylar" -->
+        <section>
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bugünkü olaylar</h2>
+            </header>
+
+            <ul class="divide-y divide-outline">
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">07:30</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Referans onaylandı (64/64)</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">11:02</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Erişte boş yer (Kat 1 · Yer 10)</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">11:40</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Erişte uyarısı kendiliğinden kapandı</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">13:52</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Spagetti boş yer</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">14:17</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Burgu boş yer</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">14:22</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Penne yerinde yanlış ürün</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">14:24</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">Fiyonk fiyat uyuşmazlığı</span>
+              </li>
+              <li class="py-2 flex items-baseline gap-gutter-md">
+                <span class="font-mono text-mono-sm text-on-surface-muted tabular-nums w-20 shrink-0" data-design-text-token="mono-sm">14:29:40</span>
+                <span class="font-body text-body-md text-on-surface-muted text-pretty tabular-nums" data-design-text-token="body-md">Kat 3 · Yer 1–6 bir analizde görünmedi, sonraki analizde yeniden göründü; uyarı açılmadı (geçici engel)</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var infoBtn = document.getElementById('doluluk-bilgi-btn');
+      var infoBox = document.getElementById('doluluk-bilgi-kutu');
+      if (infoBtn && infoBox) {
+        infoBtn.addEventListener('click', function () {
+          var isHidden = infoBox.classList.contains('hidden');
+          if (isHidden) {
+            infoBox.classList.remove('hidden');
+            infoBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            infoBox.classList.add('hidden');
+            infoBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

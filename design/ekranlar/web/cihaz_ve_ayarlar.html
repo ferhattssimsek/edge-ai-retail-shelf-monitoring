@@ -1,0 +1,400 @@
+<!DOCTYPE html><html lang="tr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cihaz ve Ayarlar — RafGöz</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#003653',
+        'on-primary': '#FFFFFF',
+        'surface': '#F9F9FC',
+        'on-surface': '#1A1C1E',
+        'on-surface-muted': '#41474D',
+        'card': '#FFFFFF',
+        'on-card': '#1A1C1E',
+        'outline': '#C1C7CE',
+        'filled': '#E3F5EB',
+        'on-filled': '#13522E',
+        'filled-border': '#1E7E48',
+        'empty': '#FEF3C7',
+        'on-empty': '#78350F',
+        'empty-border': '#B45309',
+        'wrong': '#BA1A1A',
+        'on-wrong': '#FFFFFF',
+        'wrong-badge': '#FFDAD6',
+        'on-wrong-badge': '#93000A',
+        'price': '#7C3AED',
+        'on-price': '#FFFFFF',
+        'price-badge': '#EDE9FE',
+        'on-price-badge': '#5B21B6',
+        'neutral-badge': '#EDEEF1',
+        'on-neutral-badge': '#41474D',
+        'info': '#D1E9FF',
+        'on-info': '#175CD3',
+        'scrim': '#1A1C1E',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'sidebar-width': '240px',
+        'topbar-height': '64px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex bg-surface text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sol Menü (240 px) -->
+    <aside class="w-sidebar-width shrink-0 min-h-[1024px] bg-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Marka -->
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">view_quilt</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">RafGöz</span>
+        </div>
+
+        <!-- Navigasyon -->
+        <nav aria-label="Ana menü" class="flex flex-col gap-gutter-xs">
+          <a href="#genel-bakis" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Genel Bakış</span>
+            </span>
+          </a>
+
+          <a href="#raf" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shelves</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raf</span>
+            </span>
+          </a>
+
+          <a href="#uyarilar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Uyarılar</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-wrong-badge text-on-wrong-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">4</span>
+            </span>
+          </a>
+
+          <a href="#ajan-onerileri" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Ajan Önerileri</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-info -->
+            <span data-component-id="badge-numeric-info" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-info text-on-info tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </a>
+
+          <a href="#gorevler" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Görevler</span>
+            </span>
+            <!-- COMPONENT: badge-numeric-neutral -->
+            <span data-component-id="badge-numeric-neutral" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-gutter-sm py-0.5 rounded-full bg-neutral-badge text-on-neutral-badge tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+
+          <a href="#fiyat-kontrolu" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sell</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Fiyat Kontrolü</span>
+            </span>
+          </a>
+
+          <a href="#raporlar" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-muted hover:bg-surface hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Raporlar</span>
+            </span>
+          </a>
+
+          <a href="#cihaz-ve-ayarlar" aria-current="page" class="flex items-center justify-between px-3 py-2 rounded bg-primary text-on-primary">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Cihaz ve Ayarlar</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Menü altı salt okunur bilgi -->
+      <div class="p-gutter-md border-t border-outline">
+        <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+          Stok verisi: simüle ERP (salt okunur)
+        </p>
+      </div>
+    </aside>
+
+    <!-- Sağ Ana Alan -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Üst Çubuk (64 px) -->
+      <header class="h-topbar-height sticky top-0 z-20 bg-card border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">RafGöz · Demo mağaza · Raf A1</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Ahmet Yılmaz · Mağaza Müdürü</span>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Çıkış" title="Çıkış" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-card text-on-surface-muted hover:text-on-surface hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Ana İçerik -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-md">
+
+        <!-- Sayfa Başlığı -->
+        <section class="flex flex-col gap-gutter-xs">
+          <!-- COMPONENT: typography-headline-lg -->
+          <h1 data-component-id="typography-headline-lg" data-component-type="typography" data-component-variant="headline" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Cihaz ve Ayarlar</h1>
+          <p class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">
+            Son analiz 14:32:20 · her 20 sn
+          </p>
+        </section>
+
+        <!-- Üst Bilgi Notu -->
+        <section aria-label="Cihaz bilgi notu">
+          <div class="bg-card text-on-card border border-outline rounded p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-primary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Analiz ayarları cihazdadır ve panelde salt okunurdur; panelden cihaza komut gönderilmez. Yeni referans raf cihazının ekranından alınır.
+            </p>
+          </div>
+        </section>
+
+        <!-- Kartlar -->
+        <section class="flex flex-col gap-gutter-md">
+
+          <!-- Kart 1: Raf cihazı -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Raf cihazı</h2>
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-filled text-on-filled">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Pi-A1 · Çalışıyor</span>
+                </span>
+              </div>
+
+              <div class="flex flex-col items-end gap-1">
+                <!-- COMPONENT: button-secondary-disabled -->
+                <button data-component-id="button-secondary-disabled" data-component-type="button" data-component-variant="secondary" type="button" disabled aria-disabled="true" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-neutral-badge text-on-neutral-badge border border-outline cursor-not-allowed">
+                  <span class="font-label text-label-lg" data-design-text-token="label-lg">Referans onayı ekranını aç</span>
+                </button>
+                <span class="font-body text-body-sm text-on-surface-muted text-right" data-design-text-token="body-sm">
+                  Onay bekleyen referans yok. Raf cihazından yeni referans alınınca etkinleşir.
+                </span>
+              </div>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md pt-gutter-xs border-t border-outline">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Ana bilgisayar</span>
+                <span class="font-mono text-mono-md text-on-surface" data-design-text-token="mono-md">visionode</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Son bağlantı</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">14:32:20</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Kamera hizası</span>
+                <span class="font-body text-body-md text-on-filled" data-design-text-token="body-md">Uygun</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Aktif referans</span>
+                <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">bugün 07:30 (64/64 yer eşli)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 2: Ajan çalışma modu -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ajan çalışma modu</h2>
+            </header>
+
+            <div class="flex items-start justify-between gap-gutter-lg pt-gutter-xs border-t border-outline">
+              <div class="flex flex-col gap-1">
+                <span id="kural-tabanli-label" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">
+                  Yalnızca kural tabanlı mod (dil modeli kapalı)
+                </span>
+                <p class="font-body text-body-sm text-on-surface-muted text-pretty" data-design-text-token="body-sm">
+                  Açıldığında öncelik ve gerekçe metinleri dil modeli servisi yerine kural motoru şablonlarıyla üretilir.
+                </p>
+              </div>
+
+              <button type="button" role="switch" aria-checked="false" aria-labelledby="kural-tabanli-label" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full border border-outline bg-neutral-badge transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <span class="inline-block h-4 w-4 translate-x-1 rounded-full bg-card border border-outline transition-transform duration-state-change ease-state-change"></span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Kart 3: Model -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Model</h2>
+            </header>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-gutter-xs border-t border-outline">
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Tespit modeli</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">YOLOv8n (SKU-110K ile eğitildi)</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Donanım</span>
+                <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Raspberry Pi 5 + Hailo-8L</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Test seti mAP50</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0,914</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Kart 4: Analiz ayarları · cihazda salt okunur -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="w-full bg-card text-on-card border border-outline rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">lock</span>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sistem ve analiz kuralları (salt okunur)</h2>
+              </div>
+            </header>
+
+            <div class="divide-y divide-outline">
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Analiz periyodu</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">20 sn</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Çoğunluk oyu</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3 kare</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Kararlılık eşiği</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">Art arda 2 analiz</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Etiket okuma aralığı</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">10 dk veya etiket değişimi</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Benzerlik eşiği</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">%55</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Sunucu bağlantısı</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">Çevrimiçi (kuyrukta 0 kayıt)</span>
+              </div>
+
+              <div class="py-2.5 flex items-center justify-between gap-gutter-md">
+                <span class="flex items-center gap-gutter-sm font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span>
+                  <span>Açık sipariş taslağı</span>
+                </span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">ürün başına en fazla 1</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+
+</body></html>
